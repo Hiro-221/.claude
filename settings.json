@@ -1,0 +1,40 @@
+{
+  "language": "Japanese",
+  "permissions": {
+    "allow": [
+      "Bash(npm:*)",
+      "Bash(git:*)",
+      "Bash(cargo:*)",
+      "Read(**)",
+      "Edit(~/projects/**)",
+      "WebFetch(domain:*)",
+      "mcp__puppeteer"
+    ],
+    "deny": [
+      "Bash(curl:*)"
+    ]
+  },
+  "hooks": {                                                                                                                                                                                                     
+      "Notification": [
+        {
+          "matcher": "",
+          "hooks": [
+            {
+              "type": "command",
+              "command": "afplay -v 4 /System/Library/Sounds/Funk.aiff"
+            }
+          ]
+        }
+      ],
+      "Stop": [
+        {
+          "hooks": [
+            {
+              "type": "command",
+              "command": "afplay -v 4 /System/Library/Sounds/Hero.aiff"
+            }
+          ]
+        }
+      ]
+    }
+}
