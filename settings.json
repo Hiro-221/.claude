@@ -14,7 +14,7 @@
       "Bash(curl:*)"
     ]
   },
-  "hooks": {                                                                                                                                                                                                     
+  "hooks": {
       "Notification": [
         {
           "matcher": "",
@@ -36,5 +36,9 @@
           ]
         }
       ]
-    }
+    },
+  "statusLine": {
+    "type": "command",
+    "command": "input=$(cat); cwd=$(echo \"$input\" | jq -r '.workspace.current_dir'); total_input=$(echo \"$input\" | jq -r '.context_window.total_input_tokens'); total_output=$(echo \"$input\" | jq -r '.context_window.total_output_tokens'); context_size=$(echo \"$input\" | jq -r '.context_window.context_window_size'); used_pct=$(echo \"$input\" | jq -r '.context_window.used_percentage // empty'); total_tokens=$((total_input + total_output)); cost_input=$(echo \"scale=4; $total_input * 3 / 1000000\" | bc); cost_output=$(echo \"scale=4; $total_output * 15 / 1000000\" | bc); total_cost=$(echo \"scale=4; $cost_input + $cost_output\" | bc); formatted_cost=$(printf \"\\$%.4f\" $total_cost); compact_threshold=${CLAUDE_AUTOCOMPACT_PCT_OVERRIDE:-95}; compact_tokens=$(echo \"scale=0; $context_size * $compact_threshold / 100\" | bc); remaining_until_compact=$((compact_tokens - total_tokens)); printf \"\\033[32mlocal\\033[33m(%s)\\033[0m | \" \"$cwd\"; if [ -n \"$used_pct\" ]; then printf \"%d/%d (%.1f%%) | \" $total_tokens $context_size \"$used_pct\"; else printf \"N/A | \"; fi; printf \"in: %d out: %d | \" $total_input $total_output; printf \"Cost: %s | \" \"$formatted_cost\"; if [ $remaining_until_compact -gt 0 ]; then printf \"Compact in: %d\" $remaining_until_compact; else printf \"\\033[31mCompact ready\\033[0m\"; fi; echo \"\""
+  }
 }
